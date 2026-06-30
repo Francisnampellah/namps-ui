@@ -94,14 +94,14 @@ export type {
   MenuItem,
   ModalProps,
 } from "./components/Overlay";
+export { Popover, Drawer } from "./components/Extras";
+export type { PopoverProps, DrawerProps } from "./components/Extras";
 
-// Extras
+// Utilities
 export {
   Separator,
   Kbd,
   Link,
-  Popover,
-  Drawer,
   ToggleGroup,
   Stepper,
   CodeBlock,
@@ -111,8 +111,6 @@ export {
 export type {
   SeparatorProps,
   LinkProps,
-  PopoverProps,
-  DrawerProps,
   ToggleOption,
   ToggleGroupProps,
   Step,

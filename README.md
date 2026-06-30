@@ -1,13 +1,16 @@
-# paper-ui
+# namps-ui
 
 A warm, accessible React component library inspired by Anthropic's design language — paper-warm surfaces, a confident clay accent, an editorial type system, and a complete set of primitives. Ships a single CSS file with light/dark theming via a `data-theme` attribute.
 
-> **Note on naming & brand:** `paper-ui` is a neutral placeholder name. Anthropic's real typefaces (Styrene, Tiempos) are proprietary — this library uses close free substitutes (Hanken Grotesk, Newsreader). Rename the package and swap fonts/tokens to fit your own brand before publishing.
+[![npm version](https://img.shields.io/npm/v/namps-ui.svg)](https://www.npmjs.com/package/namps-ui)
+[![license](https://img.shields.io/npm/l/namps-ui.svg)](https://www.npmjs.com/package/namps-ui)
+
+> **Note on fonts:** Anthropic's typefaces (Styrene, Tiempos) are proprietary. This library uses close free substitutes (Hanken Grotesk, Newsreader). Override `--pui-font-*` tokens to use your own fonts.
 
 ## Install
 
 ```bash
-npm install paper-ui
+npm install namps-ui
 ```
 
 Peer dependencies: `react >= 18`, `react-dom >= 18`.
@@ -17,8 +20,8 @@ Peer dependencies: `react >= 18`, `react-dom >= 18`.
 Import the stylesheet once at your app root and wrap your tree in the providers you need:
 
 ```tsx
-import { ThemeProvider, ToastProvider } from "paper-ui";
-import "paper-ui/styles.css";
+import { ThemeProvider, ToastProvider } from "namps-ui";
+import "namps-ui/styles.css";
 
 export default function App({ children }) {
   return (
@@ -31,10 +34,20 @@ export default function App({ children }) {
 
 `ThemeProvider` stamps `data-theme="light|dark"` on `<html>` and persists the choice to `localStorage`. Use the `ThemeToggle` component or `useTheme()` to switch.
 
+### Next.js
+
+Add the package to `transpilePackages` in `next.config`:
+
+```js
+const nextConfig = {
+  transpilePackages: ["namps-ui"],
+};
+```
+
 ## Usage
 
 ```tsx
-import { Button, Field, Input, Badge, Table, useToast, Icons } from "paper-ui";
+import { Button, Field, Input, Badge, Table, useToast, Icons } from "namps-ui";
 
 function Example() {
   const { toast } = useToast();
@@ -43,10 +56,15 @@ function Example() {
       <Field label="Workspace name" hint="Visible to all members.">
         <Input defaultValue="Acme AI" />
       </Field>
-      <Button leftIcon={<Icons.Plus className="pui-icon" />} onClick={() => toast({ tone: "success", title: "Saved" })}>
+      <Button
+        leftIcon={<Icons.Plus className="pui-icon" />}
+        onClick={() => toast({ tone: "success", title: "Saved" })}
+      >
         Save
       </Button>
-      <Badge tone="green" dot>Active</Badge>
+      <Badge tone="green" dot>
+        Active
+      </Badge>
     </>
   );
 }
@@ -63,9 +81,11 @@ function Example() {
 | **Data** | `Table` (typed, sortable) |
 | **Navigation** | `Breadcrumbs`, `Pagination`, `Segmented` |
 | **Feedback** | `Alert`, `ToastProvider` + `useToast` |
-| **Overlay** | `Modal`, `Tooltip`, `DropdownMenu` + `MenuSeparator` |
+| **Overlay** | `Modal`, `Tooltip`, `DropdownMenu` + `MenuSeparator`, `Popover`, `Drawer` |
+| **Utilities** | `Separator`, `Kbd`, `Link`, `ToggleGroup`, `Stepper`, `CodeBlock`, `List` + `ListItem` |
 | **Theme** | `ThemeProvider`, `useTheme`, `ThemeToggle` |
 | **Icons** | `Icons.*` (stroke icon set) |
+| **Helpers** | `cx`, `initials` |
 
 Every component is individually tree-shakeable and fully typed.
 
@@ -85,6 +105,8 @@ Key tokens: `--pui-bg`, `--pui-panel`, `--pui-card`, `--pui-text`, `--pui-muted`
 
 ## Develop
 
+From this folder:
+
 ```bash
 npm install
 npm run build      # bundle with tsup → dist/ (esm + cjs + d.ts + styles.css)
@@ -92,30 +114,27 @@ npm run dev        # watch mode
 npm run typecheck
 ```
 
-## Publish to npm
+From the monorepo root:
 
-The `paper-ui` name is already taken on npm (v0.6.0). Before publishing, pick a unique name — typically a scoped package such as `@your-npm-username/paper-ui`:
+```bash
+npm run build:lib
+npm run dev        # builds the library, then starts the example app
+```
 
-1. Edit `package.json` and set `"name": "@your-npm-username/paper-ui"`.
-2. Optionally add repository metadata:
+## Publish
 
-   ```json
-   "repository": {
-     "type": "git",
-     "url": "https://github.com/your-username/your-repo.git"
-   },
-   "bugs": "https://github.com/your-username/your-repo/issues",
-   "homepage": "https://github.com/your-username/your-repo#readme"
-   ```
+Publishing is free for public packages. From this folder:
 
-3. Log in to npm (one-time): `npm login`
-4. From this `paper-ui/` folder (or the monorepo root with `-w paper-ui`):
+```bash
+npm login
+npm publish --access public
+```
 
-   ```bash
-   npm run build
-   npm run pack:check   # preview tarball contents
-   npm publish --access public   # required for scoped packages
-   ```
+If 2FA is enabled, npm will prompt for a one-time password from your authenticator app:
+
+```bash
+npm publish --access public --otp=123456
+```
 
 `prepublishOnly` runs build + typecheck automatically before `npm publish`.
 
@@ -123,10 +142,15 @@ The `paper-ui` name is already taken on npm (v0.6.0). Before publishing, pick a 
 
 ```bash
 npm run build
-npm pack                 # creates paper-ui-0.1.0.tgz in this folder
-cd ../example            # or any consumer app
-npm install ../paper-ui/paper-ui-0.1.0.tgz
+npm pack                 # creates namps-ui-0.1.0.tgz in this folder
+cd ../example
+npm install ../paper-ui/namps-ui-0.1.0.tgz
 ```
+
+## Links
+
+- [npm package](https://www.npmjs.com/package/namps-ui)
+- [GitHub](https://github.com/Francisnampellah)
 
 ## License
 
